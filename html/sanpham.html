@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tất cả sản phẩm - Quạt Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- trangchu.css chứa phần dùng chung (reset, header, footer, thẻ sản phẩm); sanpham.css chỉ chứa phần riêng -->
+  <link rel="stylesheet" href="../css/trangchu.css">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/sanpham.css">
+</head>
+<body data-page="sanpham">
+
+<!-- HEADER + THANH HOTLINE: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-header"></div>
+
+<main class="container shop-page">
+
+  <!-- ===== KHỐI 2: TIÊU ĐỀ + SẮP XẾP ===== -->
+  <div class="shop-head">
+    <div>
+      <h1 id="page-title" class="page-title">Tất cả sản phẩm</h1>
+      <p id="result-count" class="muted"></p>
+    </div>
+    <div class="shop-tools">
+      <label class="sort">Sắp xếp:
+        <select id="sort">
+          <option value="">Mặc định</option>
+          <option value="price-asc">Giá tăng dần</option>
+          <option value="price-desc">Giá giảm dần</option>
+          <option value="name">Tên A → Z</option>
+        </select>
+      </label>
+      <label class="sort">Hiển thị:
+        <select id="per-page">
+          <option value="12">12 sản phẩm / trang</option>
+          <option value="24">24 sản phẩm / trang</option>
+          <option value="48">48 sản phẩm / trang</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <!-- ===== KHỐI 3: BỘ LỌC BÊN TRÁI (JS tự đổ dữ liệu) ===== -->
+    <aside class="filters">
+      <div class="filter-group"><h3>Danh mục</h3><ul id="filter-cat"></ul></div>
+      <div class="filter-group"><h3>Thương hiệu</h3><ul id="filter-brand"></ul></div>
+      <div class="filter-group"><h3>Khoảng giá</h3><ul id="filter-price"></ul></div>
+      <button id="reset-filter" class="btn-reset" type="button">Xóa bộ lọc</button>
+    </aside>
+
+    <!-- ===== KHỐI 4: DANH SÁCH SẢN PHẨM (JS tự đổ dữ liệu) ===== -->
+    <section class="results">
+      <div id="product-list" class="product-grid"></div>
+      <p id="no-result" class="empty hidden">Không tìm thấy sản phẩm phù hợp. Hãy thử bỏ bớt bộ lọc.</p>
+      <nav id="pager" class="pager hidden" aria-label="Phân trang"></nav>
+    </section>
+  </div>
+</main>
+
+<!-- FOOTER: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-footer"></div>
+
+<!-- Thứ tự quan trọng: chung.js phải đứng TRƯỚC sanpham.js -->
+<script src="../jss/chung.js"></script>
+<script src="../jss/sanpham.js"></script>
+</body>
+</html>

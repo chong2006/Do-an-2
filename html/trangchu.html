@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quạt Shop - Quạt dân dụng, quạt công nghiệp chính hãng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/trangchu.css">
+  <link rel="stylesheet" href="../css/chung.css">
+</head>
+<body data-page="trangchu">
+
+<!-- HEADER + THANH HOTLINE: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-header"></div>
+
+<main class="container">
+
+  <!-- ===== KHỐI 3: BANNER (1 ô lớn + 2 ô nhỏ) ===== -->
+  <section class="hero">
+    <article class="hero-main">
+      <h1>Quạt dân dụng</h1>
+      <p>Mát mẻ mỗi ngày cho phòng khách, phòng ngủ và không gian sinh hoạt.</p>
+      <a href="sanpham.html" class="btn-main">Khám phá ngay</a>
+      <ul class="chips">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></svg>Gió êm</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Tiết kiệm điện</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Kiểu dáng đẹp</li>
+      </ul>
+      <div class="hero-fan" id="hero-fan"></div>
+    </article>
+
+    <article class="hero-side dark">
+      <h2>Quạt công nghiệp</h2>
+      <p>Lưu lượng gió lớn cho nhà xưởng, kho bãi.</p>
+      <a href="sanpham.html?cat=cat5" class="btn-main small">Khám phá ngay</a>
+    </article>
+
+    <article class="hero-side green">
+      <p class="hero-tag">Gợi ý nhanh</p>
+      <h2>Chọn quạt theo nhu cầu sử dụng</h2>
+      <a href="chonphong.html" class="link-more">Chọn theo phòng</a>
+    </article>
+  </section>
+
+  <!-- ===== KHỐI 4: DANH MỤC SẢN PHẨM (JS tự đổ dữ liệu) ===== -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Danh mục sản phẩm</h2>
+      <a href="sanpham.html" class="link-more">Xem toàn bộ</a>
+    </div>
+    <div id="category-list" class="cat-grid"></div>
+  </section>
+
+  <!-- ===== KHỐI 5: SẢN PHẨM NỔI BẬT (JS tự đổ dữ liệu) ===== -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Sản phẩm nổi bật</h2>
+      <a href="sanpham.html" class="link-more">Xem toàn bộ</a>
+    </div>
+    <div id="product-list" class="product-grid"></div>
+  </section>
+  
+  <!-- ===== KHỐI 6: GIẢI PHÁP THEO NHU CẦU ===== -->
+  <section class="section">
+    <p class="eyebrow">Chọn đúng theo nhu cầu</p>
+    <h2 class="section-title">Giải pháp theo nhu cầu</h2>
+    <div class="solution">
+      <a href="sanpham.html?cat=cat1" class="sol sol-home">
+        <h3>Làm mát gia đình</h3>
+        <p>Chọn quạt phù hợp từng không gian sống</p>
+      </a>
+      <a href="sanpham.html?cat=cat5" class="sol sol-factory">
+        <h3>Thông gió nhà xưởng</h3>
+        <p>Giải pháp lưu thông không khí cho công trình</p>
+      </a>
+      <a href="lienhe.html" class="sol sol-advice">
+        <h3>Tư vấn sản phẩm</h3>
+        <p>Liên hệ đội ngũ kỹ thuật trước khi mua</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== KHỐI 7: THƯƠNG HIỆU NỔI BẬT (JS tự đổ dữ liệu) ===== -->
+  <section class="section">
+    <div class="section-head">
+      <h2>Thương hiệu nổi bật</h2>
+      <a href="sanpham.html" class="link-more">Xem tất cả</a>
+    </div>
+    <div id="brand-list" class="brand-row"></div>
+  </section>
+</main>
+
+<!-- FOOTER: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-footer"></div>
+
+<script src="../jss/chung.js"></script>
+<script src="../jss/trangchu.js"></script>
+</body>
+</html>

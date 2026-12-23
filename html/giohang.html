@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng - Quạt Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- trangchu.css chứa phần dùng chung (reset, header, footer); giohang.css chỉ chứa phần riêng -->
+  <link rel="stylesheet" href="../css/trangchu.css">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/giohang.css">
+</head>
+<body data-page="giohang">
+
+<!-- HEADER + THANH HOTLINE: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-header"></div>
+
+<main class="container cart-page">
+  <h1 class="page-title">Giỏ hàng của bạn</h1>
+  <p id="cart-notice" class="notice hidden"></p>
+
+  <!-- ===== KHỐI 2: GIỎ HÀNG TRỐNG ===== -->
+  <section id="cart-empty" class="panel center hidden">
+    <p>Giỏ hàng đang trống.</p>
+    <a href="trangchu.html" class="btn-main">Tiếp tục mua sắm</a>
+  </section>
+
+  <!-- ===== KHỐI 3: GIỎ HÀNG CÓ SẢN PHẨM (danh sách + form đặt hàng) ===== -->
+  <div id="cart-content" class="cart-layout hidden">
+    <section class="panel">
+      <div id="cart-items"></div>
+      <button id="clear-cart" class="link-btn" type="button">Xóa toàn bộ giỏ hàng</button>
+    </section>
+
+    <aside class="panel">
+      <h2>Thông tin đặt hàng</h2>
+      <form id="checkout-form" class="cart-form">
+        <label>Họ tên người nhận* <input id="co-name" type="text" required></label>
+        <label>Số điện thoại* <input id="co-phone" type="tel" placeholder="0912345678 hoặc +84912345678" required></label>
+        <label>Địa chỉ giao hàng* <input id="co-address" type="text" required></label>
+        <label>Ghi chú (không bắt buộc) <input id="co-note" type="text"></label>
+
+        <div class="pay">
+          <label><input type="radio" name="payment" value="Thanh toán khi nhận hàng" checked> Thanh toán khi nhận hàng</label>
+          <label><input type="radio" name="payment" value="Chuyển khoản ngân hàng"> Chuyển khoản ngân hàng</label>
+        </div>
+
+        <div class="sum-row"><span>Tạm tính</span><b id="sum-sub">0đ</b></div>
+        <div class="sum-row"><span>Phí vận chuyển</span><b>Miễn phí</b></div>
+        <div class="sum-row total"><span>Tổng cộng</span><b id="sum-total">0đ</b></div>
+
+        <p id="co-msg" class="msg"></p>
+        <button type="submit" class="btn-main">Đặt hàng</button>
+        <p class="hint">Cần đăng nhập để đặt hàng. <a href="taikhoan.html?next=giohang.html">Đăng nhập / Đăng ký</a></p>
+      </form>
+    </aside>
+  </div>
+
+  <!-- ===== KHỐI 4: ĐẶT HÀNG THÀNH CÔNG ===== -->
+  <section id="order-done" class="panel center hidden">
+    <h2>Đặt hàng thành công!</h2>
+    <p>Mã đơn hàng của bạn: <b id="order-id"></b></p>
+        <a href="taikhoan.html#orders" class="btn-main">Xem đơn hàng của tôi</a>
+    <p><a href="trangchu.html" class="link-more">Về trang chủ</a></p>
+  </section>
+</main>
+
+<!-- FOOTER: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-footer"></div>
+
+<!-- Thứ tự quan trọng: chung.js phải đứng TRƯỚC giohang.js -->
+<script src="../jss/chung.js"></script>
+<script src="../jss/giohang.js"></script>
+</body>
+</html>

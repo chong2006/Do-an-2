@@ -1,0 +1,27 @@
+HƯỚNG DẪN THÊM ẢNH CHO TRANG CHỦ
+=================================
+Chỉ cần chép file ảnh vào đúng thư mục, ĐÚNG TÊN dưới đây (không cần sửa code). Chưa có ảnh nào thì website vẫn hiển thị như cũ.
+
+1) Ảnh nền banner đầu trang (ô lớn "Quạt dân dụng")
+   images/hero-quat.png
+   - Ảnh khoảng 830x640px (chỉ phần phòng và quạt, KHÔNG có chữ), mép trái sáng để mờ dần vào nền.
+
+2) Ba ô "Giải pháp theo nhu cầu"
+   images/giai-phap-gia-dinh.jpg    (ô lớn "Làm mát gia đình")      - ảnh ngang, khoảng 1200x800px
+   images/giai-phap-nha-xuong.jpg   (ô "Thông gió nhà xưởng")        - ảnh ngang, khoảng 800x500px
+   images/giai-phap-tu-van.jpg      (ô "Tư vấn sản phẩm")            - ảnh ngang, khoảng 800x500px
+   - Chữ trắng đè lên ảnh, đã có lớp tối phủ sẵn nên ảnh sáng vẫn đọc được chữ.
+
+3) Sáu ô "Danh mục sản phẩm" (ảnh vuông, khoảng 300x300px)
+   images/danh-muc/quat-dung.jpg
+   images/danh-muc/quat-treo-tuong.jpg
+   images/danh-muc/quat-hop.jpg
+   images/danh-muc/quat-dieu-hoa.jpg
+   images/danh-muc/quat-cong-nghiep.jpg
+   images/danh-muc/quat-tran.jpg
+   - Danh mục do admin thêm mới: đặt tên file theo MÃ danh mục (VD: cat1712345678901.jpg). Không có ảnh thì dùng hình quạt SVG.
+
+4) Ảnh từng sản phẩm: KHÔNG chép vào thư mục này. Vào trang Quản trị > Sản phẩm > Sửa > chọn "Ảnh sản phẩm".
+
+Lưu ý: tên file viết thường, không dấu, đúng đuôi (.jpg hoặc .png như trên). Sau khi chép xong, bấm Ctrl+F5 để tải lại trang.
+Ảnh lấy trên mạng thường có bản quyền: hãy dùng ảnh tự chụp / ảnh miễn phí (Pexels, Unsplash) hoặc ghi rõ nguồn.

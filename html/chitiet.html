@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm - Quạt Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- trangchu.css chứa phần dùng chung (reset, header, footer, thẻ sản phẩm); chitiet.css chỉ chứa phần riêng -->
+  <link rel="stylesheet" href="../css/trangchu.css">
+  <link rel="stylesheet" href="../css/chung.css">
+  <link rel="stylesheet" href="../css/chitiet.css">
+</head>
+<body data-page="chitiet">
+
+<!-- HEADER + THANH HOTLINE: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-header"></div>
+
+<main class="container detail-page">
+
+  <!-- ===== KHỐI 2: ĐƯỜNG DẪN (JS tự đổ dữ liệu) ===== -->
+  <nav id="crumb" class="crumb"></nav>
+
+  <!-- Hiện khi không tìm thấy sản phẩm -->
+  <section id="not-found" class="empty hidden">
+    <p>Không tìm thấy sản phẩm này.</p>
+    <a href="sanpham.html" class="btn-main">Xem tất cả sản phẩm</a>
+  </section>
+
+  <!-- ===== KHỐI 3: THÔNG TIN SẢN PHẨM ===== -->
+  <section id="detail" class="detail hidden">
+    <div id="d-image" class="gallery"></div>
+
+    <div class="info">
+      <p id="d-brand" class="brand-tag"></p>
+      <h1 id="d-name"></h1>
+      <p id="d-meta" class="muted"></p>
+            <p id="d-stock" class="stock-line"></p>
+
+      <div class="price-box">
+        <span id="d-price" class="big-price"></span>
+        <del id="d-old" class="hidden"></del>
+        <span id="d-sale" class="sale hidden"></span>
+      </div>
+
+      <p id="d-desc" class="desc"></p>
+
+      <div class="buy">
+        <div class="qty-box">
+          <button id="qty-dec" type="button">−</button>
+          <input id="d-qty" type="number" value="1" min="1" max="99">
+          <button id="qty-inc" type="button">+</button>
+        </div>
+        <button id="btn-add" class="btn-main" type="button">Thêm vào giỏ</button>
+        <button id="btn-buy" class="btn-buy" type="button">Mua ngay</button>
+      </div>
+
+      <ul class="perks">
+        <li>Giao hàng toàn quốc</li>
+        <li>Bảo hành chính hãng</li>
+        <li>Hotline hỗ trợ: 0903 000 000</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== KHỐI 4: THÔNG SỐ ===== -->
+  <section id="spec-box" class="spec-box hidden">
+    <h2>Thông số sản phẩm</h2>
+    <table id="d-specs"></table>
+  </section>
+
+  <!-- ===== KHỐI 5: SẢN PHẨM LIÊN QUAN ===== -->
+  <section id="related-box" class="section hidden">
+    <div class="section-head"><h2>Sản phẩm liên quan</h2></div>
+    <div id="related-list" class="product-grid"></div>
+  </section>
+</main>
+
+<!-- FOOTER: dựng chung cho mọi trang bởi chung.js (renderLayout) -->
+<div id="site-footer"></div>
+
+<!-- Thứ tự quan trọng: chung.js phải đứng TRƯỚC chitiet.js -->
+<script src="../jss/chung.js"></script>
+<script src="../jss/chitiet.js"></script>
+</body>
+</html>
