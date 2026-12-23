@@ -26,9 +26,10 @@ function updateCounter() {
 /* ===== KHỐI 3: GỬI LIÊN HỆ (lưu vào localStorage, admin xem ở trang quản trị) ===== */
 function handleSubmit(e) {
   e.preventDefault();
-  const phone = document.getElementById("ct-phone").value.trim();
+  const phone = normalizePhone(document.getElementById("ct-phone").value);
   const message = document.getElementById("ct-message").value.trim();
-  if (!/^0\d{9}$/.test(phone)) return setMsg("ct-msg", "Số điện thoại gồm 10 số, bắt đầu bằng 0.", false);
+  if (!document.getElementById("ct-name").value.trim()) return setMsg("ct-msg", "Vui lòng nhập họ tên.", false);   // BUG-07
+  if (!phone) return setMsg("ct-msg", PHONE_ERROR, false);
   if (message.length < 10) return setMsg("ct-msg", "Nội dung cần ít nhất 10 ký tự.", false);
 
   const user = getCurrentUser();
@@ -51,4 +52,4 @@ function handleSubmit(e) {
   setMsg("ct-msg", "", true);
   show("contact-form", false);
   show("sent-box", true);
-}
+}

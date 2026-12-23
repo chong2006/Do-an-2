@@ -1,6 +1,5 @@
 /* ===== KHỐI 1: BỐ CỤC TRANG TÀI KHOẢN ===== */
-.account-page { padding-top: 40px; display: flex; justify-content: center; }
-.hidden { display: none !important; }
+.account-page { padding-top: 40px; display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
 .card { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
 
 /* ===== KHỐI 2: TAB ĐĂNG NHẬP / ĐĂNG KÝ ===== */
@@ -13,6 +12,8 @@
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 14px; }
 .form input { border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; font: inherit; outline: none; }
 .form input:focus { border-color: var(--green-700); }
+.form label.remember { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
+.form label.remember input { padding: 0; width: 16px; height: 16px; accent-color: var(--green-700); }
 .form input[readonly] { background: var(--bg); color: var(--muted); }
 .form .btn-main { border: 0; cursor: pointer; font: inherit; font-weight: 700; margin-top: 4px; }
 .msg { min-height: 20px; font-size: 14px; }
@@ -27,3 +28,27 @@
 .profile-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .btn-logout { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; margin-left: auto; }
 .btn-logout:hover { border-color: #c1121f; color: #c1121f; }
+
+/* ===== KHỐI 5: ĐƠN HÀNG CỦA TÔI ===== */
+.orders-card { max-width: 640px; }
+.orders-card h2 { margin-bottom: 14px; }
+.order { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+.order[open] { border-color: var(--green-700); }
+.order summary { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; }
+.order summary::-webkit-details-marker { display: none; }
+.o-date { color: var(--muted); font-size: 13px; }
+.o-total { font-weight: 800; color: var(--green-700); }
+.o-status { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.s-wait { background: #fff4e5; color: #8a5200; }
+.s-ship { background: #e3f0ff; color: #0a4ea3; }
+.s-done { background: var(--green-100); color: var(--green-900); }
+.s-cancel { background: #f1f1f1; color: #777; }
+.order-body { padding: 0 14px 14px; font-size: 14px; border-top: 1px solid var(--line); }
+.order-body p { margin-top: 6px; }
+.o-items { margin: 10px 0; }
+.o-items li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.btn-cancel { margin-top: 12px; border: 1px solid #c1121f; color: #c1121f; background: #fff; border-radius: 8px; padding: 7px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.btn-cancel:hover { background: #c1121f; color: #fff; }
+.empty-orders { color: var(--muted); }
+.empty-orders a { color: var(--green-700); font-weight: 700; }
+@media (max-width: 520px) { .order summary { grid-template-columns: 1fr auto; } }

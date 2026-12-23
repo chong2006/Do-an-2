@@ -1,5 +1,4 @@
 /* ===== KHỐI 1: CHUNG CHO TRANG CHI TIẾT ===== */
-.hidden { display: none !important; }
 .detail-page { padding-top: 24px; }
 .muted { color: var(--muted); font-size: 14px; }
 .crumb { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
@@ -43,11 +42,18 @@
 .product h3 a:hover { color: var(--green-700); }
 
 /* ===== KHỐI 5: THÔNG BÁO NHỎ ===== */
-.toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; background: var(--green-900); color: #fff; padding: 12px 20px; border-radius: 10px; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
-.toast.show { opacity: 1; transform: none; }
 
 /* ===== KHỐI 6: RESPONSIVE ===== */
 @media (max-width: 900px) {
   .detail { grid-template-columns: 1fr; padding: 18px; }
   .gallery { padding: 24px; }
 }
+
+/* ===== TỒN KHO ===== */
+.stock-line { font-weight: 700; margin-top: 6px; }
+.stock-line.ok { color: var(--green-700); }
+.stock-line.low { color: #b45309; }
+.stock-line.out { color: #c1121f; }
+.qty-box button:disabled, .qty-box input:disabled { opacity: .45; cursor: not-allowed; }
+.buy .btn-main:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+.btn-buy:disabled { border-color: var(--line); color: var(--muted); background: #fff; cursor: not-allowed; }

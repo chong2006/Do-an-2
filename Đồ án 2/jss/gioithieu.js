@@ -1,7 +1,7 @@
 /* ===== KHỐI 1: KHỞI CHẠY (chung.js đã nạp dữ liệu mẫu, getData, KEY...) ===== */
 document.addEventListener("DOMContentLoaded", function () {
   renderStats();
-  renderBrands();
+  renderBrandList("brand-list");
     setupSupport();
 });
 
@@ -32,13 +32,6 @@ function countUp(el, target) {
     el.textContent = n;
     if (n >= target) clearInterval(timer);
   }, 30);
-}
-
-/* ===== KHỐI 3: THƯƠNG HIỆU ===== */
-function renderBrands() {
-  document.getElementById("brand-list").innerHTML = getData(KEY.brands).map(function (b) {
-    return '<a class="brand" style="color:' + b.color + '" href="sanpham.html?brand=' + b.id + '">' + b.name + "</a>";
-  }).join("");
 }
 
 /* ===== KHỐI 4: CHÍNH SÁCH VÀ HỖ TRỢ (đổi chủ đề, mở theo địa chỉ #..., tra cứu đơn) ===== */
@@ -73,8 +66,10 @@ function handleTrack(e) {
   e.preventDefault();
   const code = document.getElementById("tk-code").value.trim().toUpperCase();
   const phone = document.getElementById("tk-phone").value.trim();
+  // So sánh số điện thoại sau khi chuẩn hóa nên gõ 0912..., +84912... hay có dấu cách đều tra được
+  const phoneKey = normalizePhone(phone) || phone;
   const order = getData(KEY.orders).find(function (o) {
-    return o.id.toUpperCase() === code && o.phone === phone;
+    return o.id.toUpperCase() === code && (normalizePhone(o.phone) || o.phone) === phoneKey;
   });
   const box = document.getElementById("track-result");
   if (!order) {
@@ -87,4 +82,4 @@ function handleTrack(e) {
     "Ngày đặt: " + new Date(order.createdAt).toLocaleDateString("vi-VN") + "\n" +
     "Tổng tiền: " + formatPrice(order.total) + "\n" +
     "Sản phẩm: " + order.items.map(function (i) { return i.name + " x" + i.qty; }).join(", ");
-}
+}

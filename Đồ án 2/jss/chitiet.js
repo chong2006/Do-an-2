@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   renderCrumb(product);
   renderDetail();
+    renderStock();
   renderSpecs();
   renderRelated();
 
@@ -31,8 +32,8 @@ function renderCrumb(p) {
   let html = '<a href="trangchu.html">Trang chủ</a><span>›</span><a href="sanpham.html">Tất cả sản phẩm</a>';
   if (p) {
     const cat = categoryOf(p);
-    if (cat) html += '<span>›</span><a href="sanpham.html?cat=' + cat.id + '">' + cat.name + "</a>";
-    html += "<span>›</span>" + p.name;
+    if (cat) html += '<span>›</span><a href="sanpham.html?cat=' + esc(cat.id) + '">' + esc(cat.name) + "</a>";
+    html += "<span>›</span>" + esc(p.name);
   }
   document.getElementById("crumb").innerHTML = html;
 }
@@ -42,7 +43,7 @@ function renderDetail() {
   document.title = product.name + " - Quạt Shop";
   show("detail", true);
 
-  document.getElementById("d-image").innerHTML = fanSvg();
+  document.getElementById("d-image").innerHTML = productImage(product);   // ảnh admin tải lên, chưa có thì hình quạt SVG
   document.getElementById("d-brand").textContent = brand ? brand.name : "Chính hãng";
   document.getElementById("d-name").textContent = product.name;
   document.getElementById("d-meta").textContent =
@@ -69,7 +70,7 @@ function renderSpecs() {
   rows.push(["Công suất", product.power], ["Bảo hành", "Chính hãng"]);
 
   document.getElementById("d-specs").innerHTML = rows.map(function (r) {
-    return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+    return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
   }).join("");
   show("spec-box", true);
 }
@@ -80,18 +81,34 @@ function getQty() {
   return isNaN(n) ? 1 : n;
 }
 function setQty(n) {
-  document.getElementById("d-qty").value = Math.max(1, Math.min(99, n));   // giữ trong khoảng 1-99
+  const max = Math.max(1, Math.min(99, stockOf(product)));   // không cho chọn quá tồn kho
+  document.getElementById("d-qty").value = Math.max(1, Math.min(max, n));
 }
 function handleAdd() {
   const qty = getQty();
-  addToCart(product.id, qty);           // hàm trong chung.js
-  showToast("Đã thêm " + qty + " sản phẩm vào giỏ hàng");
+  quickAdd(product.id, qty);            // hàm trong chung.js (có kiểm tra tồn kho)
 }
 function handleBuyNow() {
-  addToCart(product.id, getQty());
-  window.location.href = "giohang.html";
+  const r = addToCart(product.id, getQty());
+  if (r.inCart > 0) window.location.href = "giohang.html";   // có hàng trong giỏ mới chuyển trang
+  else showToast(cartMessage(r, 1));
 }
-
+// Hiện tình trạng tồn kho; hết hàng thì khóa các nút mua
+function renderStock() {
+  const stock = stockOf(product);
+  const el = document.getElementById("d-stock");
+  if (stock === 0) {
+    el.textContent = "Hết hàng";
+    el.className = "stock-line out";
+    ["btn-add", "btn-buy", "qty-dec", "qty-inc", "d-qty"].forEach(function (id) {
+      document.getElementById(id).disabled = true;
+    });
+    return;
+  }
+  el.textContent = stock <= 5 ? "Chỉ còn " + stock + " sản phẩm" : "Còn hàng (" + stock + " sản phẩm)";
+  el.className = "stock-line " + (stock <= 5 ? "low" : "ok");
+  document.getElementById("d-qty").max = Math.min(99, stock);
+}
 /* ===== KHỐI 5: SẢN PHẨM LIÊN QUAN ===== */
 // Ưu tiên cùng danh mục, thiếu thì lấy thêm sản phẩm khác cho đủ 4
 function renderRelated() {
@@ -101,32 +118,12 @@ function renderRelated() {
   const list = same.concat(rest).slice(0, 4);
   if (list.length === 0) return;
 
-  document.getElementById("related-list").innerHTML = list.map(function (p) {
-    const old = p.oldPrice ? "<del>" + formatPrice(p.oldPrice) + "</del>" : "";
-    const link = "chitiet.html?id=" + p.id;
-    return '<div class="product">' +
-      '<a class="thumb" href="' + link + '">' + fanSvg() + "</a>" +
-      '<h3><a href="' + link + '">' + p.name + "</a></h3>" +
-      '<p class="meta">Công suất: ' + p.power + "</p>" +
-      '<p class="price">' + formatPrice(p.price) + old + "</p>" +
-      '<button type="button" class="btn-add" data-id="' + p.id + '">Thêm vào giỏ</button>' +
-      "</div>";
-  }).join("");
+  document.getElementById("related-list").innerHTML =
+    list.map(function (p) { return productCardHtml(p); }).join("");   // thẻ sản phẩm dùng chung (chung.js)
   show("related-box", true);
 }
 function handleRelatedAdd(e) {
   const btn = e.target.closest(".btn-add");
   if (!btn) return;
-  addToCart(btn.dataset.id);
-  showToast("Đã thêm vào giỏ hàng");
-}
-
-/* ===== KHỐI 6: THÔNG BÁO NHỎ ===== */
-let toastTimer;
-function showToast(text) {
-  const t = document.getElementById("toast");
-  t.textContent = text;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+  quickAdd(btn.dataset.id);          // hàm trong chung.js: thông báo đúng cả khi giỏ đã đủ tồn kho (BUG-11)
 }

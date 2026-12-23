@@ -61,12 +61,14 @@ function selectRoom(id) {
 function getPowerRange(area) {
   return AREA_TIERS.find(function (t) { return area <= t.max; });
 }
-// Lấy số watt từ chuỗi công suất: "55W" -> 55
+// Lấy số watt từ chuỗi công suất: "55W" -> 55, "0.18kW" hoặc "0,18 kW" -> 180 (BUG-17: hiểu số thập phân và đơn vị kW)
 function watts(p) {
-  const n = parseInt(p.power, 10);
-  return isNaN(n) ? 0 : n;
+  const m = String(p.power == null ? "" : p.power).replace(",", ".").match(/(\d+(?:\.\d+)?)\s*(kw|w)?/i);
+  if (!m) return 0;
+  const n = parseFloat(m[1]);
+  return m[2] && m[2].toLowerCase() === "kw" ? Math.round(n * 1000) : n;
 }
-// Lọc sản phẩm theo danh mục của phòng, rồi xếp: đúng khoảng công suất trước, gần mức giữa hơn thì trước
+// Lọc sản phẩm theo danh mục của phòng, rồi xếp: còn hàng trước, đúng khoảng công suất trước, gần mức giữa hơn thì trước
 function getSuggestions(room, range) {
   const mid = (range.minW + range.maxW) / 2;
   return getData(KEY.products)
@@ -75,7 +77,10 @@ function getSuggestions(room, range) {
       const w = watts(p);
       return { product: p, fit: w >= range.minW && w <= range.maxW, gap: Math.abs(w - mid) };
     })
-    .sort(function (a, b) { return (b.fit - a.fit) || (a.gap - b.gap); });
+    .sort(function (a, b) {
+      const inStockA = stockOf(a.product) > 0, inStockB = stockOf(b.product) > 0;   // hết hàng không được đứng đầu danh sách gợi ý
+      return (inStockB - inStockA) || (b.fit - a.fit) || (a.gap - b.gap);
+    });
 }
 
 /* ===== KHỐI 5: HIỂN THỊ KẾT QUẢ ===== */
@@ -102,32 +107,14 @@ function render() {
     document.getElementById("hint").classList.remove("hidden");
   }
   document.getElementById("product-list").innerHTML = list.map(function (s) {
-    const p = s.product;
-    const old = p.oldPrice ? "<del>" + formatPrice(p.oldPrice) + "</del>" : "";
-    const link = "chitiet.html?id=" + p.id;
-    return '<div class="product">' +
-      '<span class="tag ' + (s.fit ? "fit" : "ref") + '">' + (s.fit ? "Phù hợp" : "Tham khảo") + "</span>" +
-      '<a class="thumb" href="' + link + '">' + fanSvg() + "</a>" +
-      '<h3><a href="' + link + '">' + p.name + "</a></h3>" +
-      '<p class="meta">Công suất: ' + p.power + "</p>" +
-      '<p class="price">' + formatPrice(p.price) + old + "</p>" +
-      '<button type="button" class="btn-add" data-id="' + p.id + '">Thêm vào giỏ</button>' +
-      "</div>";
+    const tag = '<span class="tag ' + (s.fit ? "fit" : "ref") + '">' + (s.fit ? "Phù hợp" : "Tham khảo") + "</span>";
+    return productCardHtml(s.product, tag);   // thẻ sản phẩm dùng chung (chung.js)
   }).join("");
 }
 
-/* ===== KHỐI 6: THÊM VÀO GIỎ + THÔNG BÁO ===== */
+/* ===== KHỐI 6: THÊM VÀO GIỎ (thông báo showToast nằm trong chung.js) ===== */
 function handleAddClick(e) {
   const btn = e.target.closest(".btn-add");
-  if (!btn) return;
-  addToCart(btn.dataset.id);          // hàm trong chung.js
-  showToast("Đã thêm vào giỏ hàng");
-}
-let toastTimer;
-function showToast(text) {
-  const t = document.getElementById("toast");
-  t.textContent = text;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+  if (!btn || !btn.dataset.id) return;
+  quickAdd(btn.dataset.id);          // hàm trong chung.js (có kiểm tra tồn kho)
 }

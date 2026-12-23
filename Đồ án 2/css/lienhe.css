@@ -1,5 +1,4 @@
 /* ===== KHỐI 1: CHUNG ===== */
-.hidden { display: none !important; }
 .contact-page { padding-top: 32px; }
 .page-title { font-size: 32px; color: var(--green-900); }
 .muted { color: var(--muted); margin-top: 4px; }
@@ -37,4 +36,4 @@
 @media (max-width: 900px) {
   .contact-layout { grid-template-columns: 1fr; }
   .row2 { grid-template-columns: 1fr; }
-}
+}

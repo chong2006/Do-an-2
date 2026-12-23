@@ -1,5 +1,4 @@
 /* ===== KHỐI 1: CHUNG CHO TRANG GIỎ HÀNG ===== */
-.hidden { display: none !important; }
 .cart-page { padding-top: 32px; }
 .page-title { font-size: 32px; color: var(--green-900); margin-bottom: 20px; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
@@ -47,3 +46,8 @@
   .item { grid-template-columns: 56px 1fr 32px; }
   .qty, .line-total { grid-column: 2 / 4; text-align: left; }
 }
+/* ===== THÔNG BÁO TỒN KHO ===== */
+.notice { background: #fff4e5; border: 1px solid #f0c27a; color: #8a5200; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; }
+.qty button:disabled { opacity: .4; cursor: not-allowed; }
+/* Link "Đăng nhập ngay" hiện cạnh thông báo cần đăng nhập để đặt hàng */
+.msg-link { color: var(--green-700); font-weight: 700; text-decoration: underline; }
